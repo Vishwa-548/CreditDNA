@@ -1,0 +1,90 @@
+{
+  "dataset": "SBAnational.csv",
+  "dataset_source": "U.S. Small Business Administration (SBA) 7(a)/504 guaranteed loan program, historical loan performance (Kaggle: 'Should This Loan Be Approved or Denied?')",
+  "training_date": "2026-09-25T08:49:54.979908+00:00",
+  "n_records": 897167,
+  "n_train": 717733,
+  "n_test": 179434,
+  "target": "default (1 = charged off/defaulted, 0 = paid in full)",
+  "numeric_features": [
+    "Term",
+    "NoEmp",
+    "CreateJob",
+    "RetainedJob",
+    "GrAppv",
+    "SBA_Appv",
+    "ApprovalFY",
+    "sba_guarantee_ratio",
+    "log_loan_amount",
+    "term_years"
+  ],
+  "categorical_features": [
+    "NAICS_sector",
+    "State",
+    "UrbanRural",
+    "RevLineCr",
+    "LowDoc",
+    "is_new_business",
+    "is_franchise",
+    "same_state"
+  ],
+  "class_distribution": {
+    "train": {
+      "no_default": 591687,
+      "default": 126046
+    },
+    "test": {
+      "no_default": 147922,
+      "default": 31512
+    }
+  },
+  "best_model": "xgboost",
+  "results": {
+    "logistic_regression": {
+      "accuracy": 0.7279,
+      "precision": 0.3746,
+      "recall": 0.8208,
+      "f1": 0.5145,
+      "roc_auc": 0.8433,
+      "confusion_matrix": {
+        "true_negative": 104743,
+        "false_positive": 43179,
+        "false_negative": 5646,
+        "true_positive": 25866
+      },
+      "cv_roc_auc_mean": 0.8449,
+      "cv_roc_auc_std": 0.0011
+    },
+    "random_forest": {
+      "accuracy": 0.8903,
+      "precision": 0.6354,
+      "recall": 0.8804,
+      "f1": 0.7381,
+      "roc_auc": 0.9547,
+      "confusion_matrix": {
+        "true_negative": 132006,
+        "false_positive": 15916,
+        "false_negative": 3769,
+        "true_positive": 27743
+      },
+      "cv_roc_auc_mean": 0.9553,
+      "cv_roc_auc_std": 0.0003
+    },
+    "xgboost": {
+      "accuracy": 0.9298,
+      "precision": 0.7383,
+      "recall": 0.9297,
+      "f1": 0.8231,
+      "roc_auc": 0.9781,
+      "confusion_matrix": {
+        "true_negative": 137539,
+        "false_positive": 10383,
+        "false_negative": 2214,
+        "true_positive": 29298
+      },
+      "cv_roc_auc_mean": 0.9776,
+      "cv_roc_auc_std": 0.0002
+    }
+  },
+  "model_version": "v2.0-msme"
+}

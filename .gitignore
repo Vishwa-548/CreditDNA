@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.env
+
+# Firebase service account (NEVER commit this)
+firebase-service-account.json
+*-service-account.json
+
+# ML model artifacts (large binaries)
+ml/models/*.joblib
+ml/models/*.pkl
+
+# Raw dataset (large binary, not source code — see docs/DATASET.md for provenance)
+archive/*.csv
+ml/data/*.csv
+
+# Vite build
+frontend/dist/
+frontend/.vite/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker
+.docker/
+
+# Python virtual envs
+venv/
+.venv/
+env/
